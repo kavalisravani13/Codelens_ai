@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLens.ai — Complexity Report</title>
+  <link rel="stylesheet" href="results.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Chart.js bundled library -->
+  <script src="chart.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navbar / Header -->
+    <header class="navbar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="url(#nav-grad)" stroke-width="2"/>
+          <path d="M9 11L14 7L19 11" stroke="url(#nav-grad)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9 17L14 21L19 17" stroke="url(#nav-grad)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="7" x2="14" y2="21" stroke="url(#nav-grad)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="nav-grad" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0%" stop-color="#6C5CE7"/>
+              <stop offset="100%" stop-color="#00CFFD"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">CodeLens<span class="brand-accent">.ai</span></span>
+      </div>
+      <div class="nav-metadata">
+        <span class="meta-item"><span class="meta-label">Platform:</span> <span id="meta-platform">leetcode</span></span>
+        <span class="meta-item"><span class="meta-label">Language:</span> <span id="meta-lang">python</span></span>
+        <span class="meta-item"><span class="meta-label">Analyzed at:</span> <span id="meta-time">10:45 PM</span></span>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Left Column: Metrics and Complexity Cards -->
+      <section class="left-col">
+        <!-- Time Complexity Card -->
+        <div class="card complexity-card time-card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>Time Complexity</h3>
+            <div class="complexity-value" id="time-complexity">O(n²)</div>
+            <p class="complexity-desc">How processing time scales with input size.</p>
+          </div>
+        </div>
+
+        <!-- Space Complexity Card -->
+        <div class="card complexity-card space-card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l-7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>Space Complexity</h3>
+            <div class="complexity-value" id="space-complexity">O(1)</div>
+            <p class="complexity-desc">How memory consumption scales with input size.</p>
+          </div>
+        </div>
+
+        <!-- Confidence Gauge Card -->
+        <div class="card confidence-card">
+          <h3>Analysis Confidence</h3>
+          <div class="confidence-bar-container">
+            <div class="confidence-bar" id="confidence-bar" style="width: 85%;"></div>
+          </div>
+          <div class="confidence-labels">
+            <span>Certainty: <span id="confidence-text">85%</span></span>
+            <span class="extraction-badge" id="extraction-badge">DOM Mode</span>
+          </div>
+        </div>
+
+        <!-- Offline AST Analysis Card -->
+        <div class="card ast-card" id="ast-card" style="display: none;">
+          <h3>Offline Intelligence Metrics</h3>
+          <div class="ast-metrics" id="ast-metrics">
+            <!-- Dynamic items -->
+          </div>
+          <h4 style="margin-top: 12px; font-size: 13px; color: #9CA3AF;">Detected Patterns</h4>
+          <ul class="patterns-list" id="patterns-list" style="margin-top: 8px; padding-left: 20px; font-size: 14px;">
+            <!-- Dynamic items -->
+          </ul>
+        </div>
+
+        <!-- Reference Explanations / Assumptions -->
+        <div class="card assumptions-card">
+          <h3>Assumptions & Constraints</h3>
+          <ul class="assumptions-list" id="assumptions-list">
+            <!-- Dynamic items -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right Column: Graphs and Optimization Suggestions -->
+      <section class="right-col">
+        <!-- Visual Complexity Curve Chart -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Complexity Growth Comparison</h3>
+            <span class="chart-subtitle">Lower is better</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="complexityChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Optimization suggestions list -->
+        <div class="card suggestions-card">
+          <h3>Optimization Suggestions</h3>
+          <div class="suggestions-list" id="suggestions-list">
+            <!-- Dynamic items -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Section: Detailed Explanation and Code Preview -->
+    <section class="bottom-section">
+      <!-- Full Written Explanation -->
+      <div class="card explanation-card">
+        <h3>Algorithmic Explanation</h3>
+        <div class="explanation-text" id="explanation-text">
+          <!-- Dynamic explanation -->
+        </div>
+      </div>
+
+      <!-- Analyzed Code Preview -->
+      <div class="card code-card">
+        <div class="code-header" id="code-toggle">
+          <h3>Analyzed Code Preview</h3>
+          <button class="toggle-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+        <div class="code-content" id="code-content" style="display: none;">
+          <pre><code class="language-javascript" id="code-block"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 CodeLens.ai. All rights reserved. Under active developer preview.</p>
+    </footer>
+  </div>
+
+  <script src="results.js"></script>
+</body>
+</html>
